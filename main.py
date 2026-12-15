@@ -1,4 +1,3 @@
-from grading import hitung_kelas, hitung_rata_rata
 
 from students import (
     tambah_mahasiswa,
@@ -12,13 +11,11 @@ from utils import tampilkan_header, tampilkan_menu
 
 
 def main():
-
     while True:
-
         tampilkan_header()
         tampilkan_menu()
 
-        pilihan = input("Pilih menu (1-6): ")
+        pilihan = input("Pilih menu (1-6): ").strip()
 
         if pilihan == "1":
             tambah_mahasiswa()

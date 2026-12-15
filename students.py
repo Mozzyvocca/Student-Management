@@ -1,56 +1,95 @@
 
-from grading import hitung_kelas, hitung_rata_rata
+from grading import hitung_ipk
 
 mahasiswa = []
 
 
-# CREATE: Menambahkan mahasiswa
+# Input grade mata kuliah
+def input_grade():
+    mata_kuliah = [
+        "dasar_pemrograman",
+        "logika_algoritma",
+        "bahasa_inggris"
+    ]
+
+    nilai = {}
+
+    for matkul in mata_kuliah:
+        while True:
+            grade = input(
+                f"Masukkan grade {matkul.replace('_', ' ').title()} (A-E): "
+            ).strip().upper()
+
+            if grade in ["A", "B", "C", "D", "E"]:
+                nilai[matkul] = grade
+                break
+
+            print("Grade tidak valid! Masukkan A, B, C, D, atau E.")
+
+    return nilai
+
+
+# Menampilkan detail mahasiswa
+def tampilkan_detail(data):
+    print("\n" + "-" * 45)
+    print(f"NIM                 : {data['nim']}")
+    print(f"Nama                : {data['nama']}")
+    print(f"Program Studi       : {data['program_studi']}")
+    print(f"Dasar Pemrograman   : {data['nilai']['dasar_pemrograman']}")
+    print(f"Logika Algoritma    : {data['nilai']['logika_algoritma']}")
+    print(f"Bahasa Inggris      : {data['nilai']['bahasa_inggris']}")
+    print(f"IPK                 : {data['ipk']:.2f}")
+    print("-" * 45)
+
+
+# Mencari data berdasarkan NIM
+def cari_data_nim(nim):
+    for data in mahasiswa:
+        if data["nim"] == nim:
+            return data
+
+    return None
+
+
+# Menambahkan mahasiswa
 def tambah_mahasiswa():
     print("\n===== TAMBAH MAHASISWA =====")
 
-    nim = input("Masukkan NIM: ")
+    nim = input("Masukkan NIM: ").strip()
 
-    for data in mahasiswa:
-        if data["nim"] == nim:
-            print("NIM sudah terdaftar!")
-            return
-
-    nama = input("Masukkan Nama: ")
-    program_studi = input("Masukkan Program Studi: ")
-
-    try:
-        nilai = {
-            "dasar_pemrograman": float(input("Nilai Dasar Pemrograman: ")),
-            "logika_algoritma": float(input("Nilai Logika Algoritma: ")),
-            "bahasa_inggris": float(input("Nilai Bahasa Inggris: "))
-        }
-
-        if any(skor < 0 or skor > 100 for skor in nilai.values()):
-            print("Nilai harus berada di antara 0-100!")
-            return
-
-    except ValueError:
-        print("Input tidak valid! Masukkan angka.")
+    if not nim:
+        print("NIM tidak boleh kosong!")
         return
 
-    rata_rata = hitung_rata_rata(list(nilai.values()))
-    kelas = hitung_kelas(rata_rata)
+    if cari_data_nim(nim):
+        print("NIM sudah terdaftar!")
+        return
+
+    nama = input("Masukkan Nama: ").strip()
+    program_studi = input("Masukkan Program Studi: ").strip()
+
+    if not nama or not program_studi:
+        print("Nama dan program studi tidak boleh kosong!")
+        return
+
+    nilai = input_grade()
+    ipk = hitung_ipk(list(nilai.values()))
 
     data_mahasiswa = {
         "nim": nim,
         "nama": nama,
         "program_studi": program_studi,
         "nilai": nilai,
-        "rata_rata": rata_rata,
-        "kelas": kelas
+        "ipk": ipk
     }
 
     mahasiswa.append(data_mahasiswa)
 
-    print("Mahasiswa berhasil ditambahkan!")
+    print("\nMahasiswa berhasil ditambahkan!")
+    tampilkan_detail(data_mahasiswa)
 
 
-# READ: Menampilkan semua mahasiswa
+# Menampilkan seluruh mahasiswa
 def tampilkan_mahasiswa():
     print("\n===== DAFTAR MAHASISWA =====")
 
@@ -59,58 +98,86 @@ def tampilkan_mahasiswa():
         return
 
     for data in mahasiswa:
-        print("-------------------------")
-        print(f"NIM                 : {data['nim']}")
-        print(f"Nama                : {data['nama']}")
-        print(f"Program Studi       : {data['program_studi']}")
-        print(f"Dasar Pemrograman   : {data['nilai']['dasar_pemrograman']}")
-        print(f"Logika Algoritma    : {data['nilai']['logika_algoritma']}")
-        print(f"Bahasa Inggris      : {data['nilai']['bahasa_inggris']}")
-        print(f"Rata-rata           : {data['rata_rata']:.2f}")
-        print(f"Kelas               : {data['kelas']}")
+        tampilkan_detail(data)
 
 
-# SEARCH: Mencari mahasiswa
+# Mencari mahasiswa
 def cari_mahasiswa():
-    nim = input("Masukkan NIM: ")
+    print("\n===== CARI MAHASISWA =====")
 
-    for data in mahasiswa:
-        if data["nim"] == nim:
-            print("\nMahasiswa ditemukan!")
-            print(f"NIM           : {data['nim']}")
-            print(f"Nama          : {data['nama']}")
-            print(f"Program Studi : {data['program_studi']}")
-            print(f"Rata-rata     : {data['rata_rata']:.2f}")
-            print(f"Kelas         : {data['kelas']}")
-            return
+    nim = input("Masukkan NIM: ").strip()
 
-    print("Mahasiswa tidak ditemukan!")
+    data = cari_data_nim(nim)
+
+    if data:
+        print("\nMahasiswa ditemukan!")
+        tampilkan_detail(data)
+    else:
+        print("Mahasiswa tidak ditemukan!")
 
 
-# UPDATE: Mengubah data mahasiswa
+# Memperbarui data mahasiswa
 def perbarui_mahasiswa():
-    nim = input("Masukkan NIM: ")
+    print("\n===== PERBARUI MAHASISWA =====")
 
-    for data in mahasiswa:
-        if data["nim"] == nim:
+    nim = input("Masukkan NIM: ").strip()
 
-            data["nama"] = input("Masukkan Nama Baru: ")
-            data["program_studi"] = input("Masukkan Program Studi Baru: ")
+    data = cari_data_nim(nim)
 
-            print("Data mahasiswa berhasil diperbarui!")
-            return
+    if not data:
+        print("Mahasiswa tidak ditemukan!")
+        return
 
-    print("Mahasiswa tidak ditemukan!")
+    # Menampilkan data lama
+    print("\nMAHASISWA DITEMUKAN!")
+    print("\n===== DATA LAMA =====")
+    tampilkan_detail(data)
+
+    # Meminta data baru
+    print("\n===== MASUKKAN DATA BARU =====")
+
+    nama_baru = input("Masukkan Nama Baru: ").strip()
+    program_studi_baru = input("Masukkan Program Studi Baru: ").strip()
+
+    if not nama_baru or not program_studi_baru:
+        print("Nama dan program studi tidak boleh kosong!")
+        return
+
+    print("\nMasukkan grade terbaru:")
+    nilai_baru = input_grade()
+
+    # Memperbarui data
+    data["nama"] = nama_baru
+    data["program_studi"] = program_studi_baru
+    data["nilai"] = nilai_baru
+    data["ipk"] = hitung_ipk(list(nilai_baru.values()))
+
+    print("\nData mahasiswa berhasil diperbarui!")
+
+    # Menampilkan data terbaru
+    print("\n===== DATA TERBARU =====")
+    tampilkan_detail(data)
 
 
-# DELETE: Menghapus mahasiswa
+# Menghapus mahasiswa
 def hapus_mahasiswa():
-    nim = input("Masukkan NIM: ")
+    print("\n===== HAPUS MAHASISWA =====")
 
-    for data in mahasiswa:
-        if data["nim"] == nim:
-            mahasiswa.remove(data)
-            print("Data mahasiswa berhasil dihapus!")
-            return
+    nim = input("Masukkan NIM: ").strip()
 
-    print("Mahasiswa tidak ditemukan!")
+    data = cari_data_nim(nim)
+
+    if not data:
+        print("Mahasiswa tidak ditemukan!")
+        return
+
+    print("\nDATA MAHASISWA YANG AKAN DIHAPUS:")
+    tampilkan_detail(data)
+
+    konfirmasi = input("Yakin ingin menghapus data ini? (y/n): ").strip().lower()
+
+    if konfirmasi == "y":
+        mahasiswa.remove(data)
+        print("\nData mahasiswa berhasil dihapus!")
+    else:
+        print("\nPenghapusan dibatalkan!")

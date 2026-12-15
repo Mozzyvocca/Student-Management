@@ -1,23 +1,13 @@
 
-# Menghitung kelas berdasarkan nilai rata-rata
-def hitung_kelas(nilai):
-    if nilai >= 90:
-        return "A"
-    elif nilai >= 80:
-        return "B"
-    elif nilai >= 70:
-        return "C"
-    elif nilai >= 60:
-        return "D"
-    else:
-        return "E"
+def hitung_ipk(nilai):
+    bobot = {
+        "A": 4.00,
+        "B": 3.00,
+        "C": 2.00,
+        "D": 1.00,
+        "E": 0.00
+    }
 
+    total_bobot = sum(bobot[grade] for grade in nilai)
 
-# Menghitung nilai rata-rata mahasiswa
-def hitung_rata_rata(nilai):
-    total = 0
-
-    for skor in nilai:
-        total += skor
-
-    return total / len(nilai)
+    return total_bobot / len(nilai)
