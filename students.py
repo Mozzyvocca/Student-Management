@@ -1,111 +1,116 @@
 
-from grading import calculate_grade, calculate_average
+from grading import hitung_kelas, hitung_rata_rata
 
-students = []
+mahasiswa = []
 
 
 # CREATE: Menambahkan mahasiswa
-def add_student():
-    print("\n===== ADD STUDENT =====")
+def tambah_mahasiswa():
+    print("\n===== TAMBAH MAHASISWA =====")
 
-    student_id = input("Student ID: ")
+    nim = input("Masukkan NIM: ")
 
-    for student in students:
-        if student["id"] == student_id:
-            print("Student ID already exists!")
+    for data in mahasiswa:
+        if data["nim"] == nim:
+            print("NIM sudah terdaftar!")
             return
 
-    name = input("Student Name: ")
-    major = input("Major: ")
+    nama = input("Masukkan Nama: ")
+    program_studi = input("Masukkan Program Studi: ")
 
     try:
-        scores = [
-            float(input("Math Score: ")),
-            float(input("Science Score: ")),
-            float(input("English Score: "))
-        ]
+        nilai = {
+            "dasar_pemrograman": float(input("Nilai Dasar Pemrograman: ")),
+            "logika_algoritma": float(input("Nilai Logika Algoritma: ")),
+            "bahasa_inggris": float(input("Nilai Bahasa Inggris: "))
+        }
 
-        if any(score < 0 or score > 100 for score in scores):
-            print("Score must be between 0 and 100!")
+        if any(skor < 0 or skor > 100 for skor in nilai.values()):
+            print("Nilai harus berada di antara 0-100!")
             return
 
     except ValueError:
-        print("Invalid score! Please enter a number.")
+        print("Input tidak valid! Masukkan angka.")
         return
 
-    average = calculate_average(scores)
-    grade = calculate_grade(average)
+    rata_rata = hitung_rata_rata(list(nilai.values()))
+    kelas = hitung_kelas(rata_rata)
 
-    student = {
-        "id": student_id,
-        "name": name,
-        "major": major,
-        "scores": scores,
-        "average": average,
-        "grade": grade
+    data_mahasiswa = {
+        "nim": nim,
+        "nama": nama,
+        "program_studi": program_studi,
+        "nilai": nilai,
+        "rata_rata": rata_rata,
+        "kelas": kelas
     }
 
-    students.append(student)
+    mahasiswa.append(data_mahasiswa)
 
-    print("Student added successfully!")
+    print("Mahasiswa berhasil ditambahkan!")
 
 
 # READ: Menampilkan semua mahasiswa
-def view_students():
-    print("\n===== STUDENT LIST =====")
+def tampilkan_mahasiswa():
+    print("\n===== DAFTAR MAHASISWA =====")
 
-    if not students:
-        print("No student data available.")
+    if not mahasiswa:
+        print("Belum ada data mahasiswa.")
         return
 
-    for student in students:
+    for data in mahasiswa:
         print("-------------------------")
-        print(f"ID      : {student['id']}")
-        print(f"Name    : {student['name']}")
-        print(f"Major   : {student['major']}")
-        print(f"Average : {student['average']:.2f}")
-        print(f"Grade   : {student['grade']}")
+        print(f"NIM                 : {data['nim']}")
+        print(f"Nama                : {data['nama']}")
+        print(f"Program Studi       : {data['program_studi']}")
+        print(f"Dasar Pemrograman   : {data['nilai']['dasar_pemrograman']}")
+        print(f"Logika Algoritma    : {data['nilai']['logika_algoritma']}")
+        print(f"Bahasa Inggris      : {data['nilai']['bahasa_inggris']}")
+        print(f"Rata-rata           : {data['rata_rata']:.2f}")
+        print(f"Kelas               : {data['kelas']}")
 
 
 # SEARCH: Mencari mahasiswa
-def search_student():
-    student_id = input("Enter Student ID: ")
+def cari_mahasiswa():
+    nim = input("Masukkan NIM: ")
 
-    for student in students:
-        if student["id"] == student_id:
-            print("Student Found!")
-            print(f"Name: {student['name']}")
-            print(f"Major: {student['major']}")
-            print(f"Grade: {student['grade']}")
+    for data in mahasiswa:
+        if data["nim"] == nim:
+            print("\nMahasiswa ditemukan!")
+            print(f"NIM           : {data['nim']}")
+            print(f"Nama          : {data['nama']}")
+            print(f"Program Studi : {data['program_studi']}")
+            print(f"Rata-rata     : {data['rata_rata']:.2f}")
+            print(f"Kelas         : {data['kelas']}")
             return
 
-    print("Student not found!")
+    print("Mahasiswa tidak ditemukan!")
 
 
 # UPDATE: Mengubah data mahasiswa
-def update_student():
-    student_id = input("Enter Student ID: ")
+def perbarui_mahasiswa():
+    nim = input("Masukkan NIM: ")
 
-    for student in students:
-        if student["id"] == student_id:
+    for data in mahasiswa:
+        if data["nim"] == nim:
 
-            student["name"] = input("New Name: ")
-            student["major"] = input("New Major: ")
+            data["nama"] = input("Masukkan Nama Baru: ")
+            data["program_studi"] = input("Masukkan Program Studi Baru: ")
 
-            print("Student updated successfully!")
+            print("Data mahasiswa berhasil diperbarui!")
             return
 
-    print("Student not found!")
+    print("Mahasiswa tidak ditemukan!")
 
 
 # DELETE: Menghapus mahasiswa
-def delete_student():
-    student_id = input("Enter Student ID: ")
+def hapus_mahasiswa():
+    nim = input("Masukkan NIM: ")
 
-    for student in students:
-        if student["id"] == student_id:
-            students.remove(student)
-            print("Student deleted successfully!")
+    for data in mahasiswa:
+        if data["nim"] == nim:
+            mahasiswa.remove(data)
+            print("Data mahasiswa berhasil dihapus!")
             return
 
-    print("Student not found!")
+    print("Mahasiswa tidak ditemukan!")

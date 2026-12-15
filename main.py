@@ -1,45 +1,46 @@
+from grading import hitung_kelas, hitung_rata_rata
 
 from students import (
-    add_student,
-    view_students,
-    search_student,
-    update_student,
-    delete_student
+    tambah_mahasiswa,
+    tampilkan_mahasiswa,
+    cari_mahasiswa,
+    perbarui_mahasiswa,
+    hapus_mahasiswa
 )
 
-from utils import show_header, show_menu
+from utils import tampilkan_header, tampilkan_menu
 
 
 def main():
 
     while True:
 
-        show_header()
-        show_menu()
+        tampilkan_header()
+        tampilkan_menu()
 
-        choice = input("Choose menu (1-6): ")
+        pilihan = input("Pilih menu (1-6): ")
 
-        if choice == "1":
-            add_student()
+        if pilihan == "1":
+            tambah_mahasiswa()
 
-        elif choice == "2":
-            view_students()
+        elif pilihan == "2":
+            tampilkan_mahasiswa()
 
-        elif choice == "3":
-            search_student()
+        elif pilihan == "3":
+            cari_mahasiswa()
 
-        elif choice == "4":
-            update_student()
+        elif pilihan == "4":
+            perbarui_mahasiswa()
 
-        elif choice == "5":
-            delete_student()
+        elif pilihan == "5":
+            hapus_mahasiswa()
 
-        elif choice == "6":
-            print("\nThank you for using Student Management System!")
+        elif pilihan == "6":
+            print("\nTerima kasih telah menggunakan Sistem Manajemen Mahasiswa!")
             break
 
         else:
-            print("\nInvalid choice! Please select 1-6.")
+            print("\nPilihan tidak valid! Silakan pilih menu 1-6.")
 
 
 if __name__ == "__main__":

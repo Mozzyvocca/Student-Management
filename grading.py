@@ -1,20 +1,23 @@
-def calculate_grade(score):
-    if score >= 90:
+
+# Menghitung kelas berdasarkan nilai rata-rata
+def hitung_kelas(nilai):
+    if nilai >= 90:
         return "A"
-    elif score >= 80:
+    elif nilai >= 80:
         return "B"
-    elif score >= 70:
+    elif nilai >= 70:
         return "C"
-    elif score >= 60:
+    elif nilai >= 60:
         return "D"
     else:
         return "E"
 
 
-def calculate_average(scores):
+# Menghitung nilai rata-rata mahasiswa
+def hitung_rata_rata(nilai):
     total = 0
 
-    for score in scores:
-        total += score
+    for skor in nilai:
+        total += skor
 
-    return total / len(scores)
+    return total / len(nilai)
